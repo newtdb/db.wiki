@@ -80,7 +80,7 @@ Some things to note:
 
 - Newt is significantly slower than regular Postgres.
 
-- Times can vary quire a bit, so only really large differences should
+- Times can vary quite a bit, so only really large differences should
   be considered to be significant.  In the results above, Newt reads
   seem to be slightly slower, but results in the next section show the
   opposite and the regular RelStorage results vary quite a bit from
@@ -90,10 +90,10 @@ Some things to note:
   consisting of extremely small objects.  In my experience,
   transactions typically involve smaller numbers of larger objects.
 
-  Note that ZODB appplications that make aggressive use of ZODB-based
+  Note that ZODB applications that make aggressive use of ZODB-based
   catalogs will often involved larger numbers of objects due to the
   many BTrees that must be updated.  Newt applications won't use
-  ZODB-based catalohs and will tend to have much smaller transactions.
+  ZODB-based catalogs and will tend to have much smaller transactions.
 
 - Newt adds 2 additional components of load:
 
@@ -104,13 +104,13 @@ Some things to note:
 
   For throughput, client computations aren't as problematic, because
   they can happen in parallel.  Zodbshootout measures throughput and
-  we can see smaller differences between Newt and regular Relstorage
+  we can see smaller differences between Newt and regular RelStorage
   as concurrency increases, until CPU resources are exhausted.
 
 Newt with a text index
 ======================
 
-Most applications are likely to use additiona indexes, especially text
+Most applications are likely to use additional indexes, especially text
 indexes.  A text index was added on the ``data`` attribute of the test
 data to look at the impact of the additional indexes:
 
